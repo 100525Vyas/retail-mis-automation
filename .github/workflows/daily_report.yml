@@ -1,0 +1,52 @@
+name: Daily MIS Report
+
+on:
+  schedule:
+    - cron: "30 3 * * *"   # 03:30 UTC = 9:00 AM IST
+  workflow_dispatch:        # adds the "Run workflow" button
+  push:
+    branches: [main]
+    paths: ["src/**", "sql/**", "tests/**", "requirements.txt", ".github/workflows/**"]
+
+permissions:
+  contents: write           # lets the workflow save the new report
+
+concurrency:
+  group: daily-mis-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - name: Build report
+        run: python -m src.pipeline
+
+      - name: Offer report as a download
+        uses: actions/upload-artifact@v7
+        with:
+          name: MIS_Report
+          path: reports/
+
+      - name: Save report to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports data/processed
+          git diff --cached --quiet || git commit -m "Daily MIS report $(TZ=Asia/Kolkata date +%F)"
+          git push
