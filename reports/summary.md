@@ -1,12 +1,12 @@
-# Daily MIS Summary: 2026-12-21
+# Daily MIS Summary: 2026-12-22
 
 _Sample (synthetic) data._
 
 | KPI | Value |
 |---|---|
-| Revenue, last 7 days (INR) | 4,216,402 |
-| Week-on-week growth | +1.4% |
-| Units sold, last 7 days | 5,829 |
+| Revenue, last 7 days (INR) | 4,251,171 |
+| Week-on-week growth | +2.1% |
+| Units sold, last 7 days | 5,883 |
 | Best store | ST15 |
 | Low stock alerts | 16 |
 
@@ -14,18 +14,18 @@ _Sample (synthetic) data._
 
 | Store | Revenue (INR) | Growth |
 |---|---|---|
-| ST15 | 379,130 | +9.7% |
-| ST05 | 358,369 | +2.8% |
-| ST10 | 347,969 | -7.0% |
-| ST14 | 334,445 | +9.8% |
-| ST09 | 320,170 | -3.8% |
+| ST15 | 382,522 | +9.3% |
+| ST05 | 367,284 | +6.8% |
+| ST10 | 365,261 | +2.3% |
+| ST14 | 330,403 | +8.7% |
+| ST04 | 318,416 | +6.7% |
 
 ## Most urgent low stock
 
 | Store | Category | Days of cover |
 |---|---|---|
-| ST15 | Apparel | 1.3 |
-| ST03 | Home | 2.1 |
-| ST02 | Apparel | 2.2 |
-| ST05 | Home | 2.3 |
-| ST13 | Home | 2.6 |
+| ST10 | Accessories | 1.8 |
+| ST15 | Footwear | 2.1 |
+| ST01 | Home | 2.3 |
+| ST04 | Footwear | 2.5 |
+| ST14 | Footwear | 2.6 |
